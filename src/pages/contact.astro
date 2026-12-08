@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+---
+
+<BaseLayout title="Contact - Dayle Fogarty" description="Get in touch with Dayle Fogarty for media enquiries, agent and rights enquiries, or general questions.">
+	<Header />
+	<main>
+		<!-- Hero Section -->
+		<section class="relative overflow-hidden py-16 md:py-24" style="background-image: url('/whitesmoke.jpg'); background-size: cover; background-position: center;">
+			<div class="absolute inset-0 bg-surface opacity-75" style="pointer-events: none;"></div>
+			<div class="container mx-auto px-6 md:px-8 relative z-10">
+				<div class="max-w-4xl mx-auto text-center fade-in">
+					<h1 class="font-title text-4xl md:text-6xl text-primary mb-6 leading-tight">
+						Get in touch
+					</h1>
+					<p class="text-xl md:text-2xl text-primary-muted font-light leading-relaxed">
+						For enquiries, collaboration, or just to say hello
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact Content -->
+		<section class="bg-surface py-16 md:py-24">
+			<div class="container mx-auto px-6 md:px-8">
+				<div class="max-w-4xl mx-auto">
+					<div class="grid md:grid-cols-2 gap-8 md:gap-12 mb-12">
+						<div>
+							<h2 class="font-title text-xl text-primary mb-4">
+								Media Enquiries
+							</h2>
+							<p class="text-primary-muted mb-4 leading-relaxed opacity-90">
+								For interview requests, press materials, or media-related questions
+							</p>
+							<a
+								href="mailto:media@daylefogarty.com"
+								class="inline-flex items-center text-accent hover:text-secondary transition-colors duration-300 group font-medium"
+							>
+								<span class="tracking-wide">media@daylefogarty.com</span>
+								<span class="ml-2 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+							</a>
+						</div>
+
+						<div>
+							<h2 class="font-title text-xl text-primary mb-4">
+								Agent & Rights
+							</h2>
+							<p class="text-primary-muted mb-4 leading-relaxed opacity-90">
+								For representation, rights, and publishing enquiries
+							</p>
+							<a
+								href="mailto:agent@daylefogarty.com"
+								class="inline-flex items-center text-accent hover:text-secondary transition-colors duration-300 group font-medium"
+							>
+								<span class="tracking-wide">agent@daylefogarty.com</span>
+								<span class="ml-2 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+							</a>
+						</div>
+					</div>
+
+					<div class="border-t border-primary/10 pt-12">
+						<div class="max-w-2xl">
+							<h2 class="font-title text-xl text-primary mb-4">
+								General Enquiries
+							</h2>
+							<p class="text-primary-muted mb-4 leading-relaxed opacity-90">
+								For everything else—including existential questions, book recommendations, or just to say hi
+							</p>
+							<a
+								href="mailto:hello@daylefogarty.com"
+								class="inline-flex items-center text-accent hover:text-secondary transition-colors duration-300 group font-medium"
+							>
+								<span class="tracking-wide">hello@daylefogarty.com</span>
+								<span class="ml-2 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Newsletter Section -->
+		<section class="bg-base py-16 md:py-24">
+			<div class="container mx-auto px-6 md:px-8">
+				<div class="max-w-3xl mx-auto">
+					<NewsletterSignup variant="inline" />
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</BaseLayout>

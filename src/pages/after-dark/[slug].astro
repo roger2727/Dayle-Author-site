@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const books = await getCollection('books');
+  return books.map((book) => ({
+    params: { slug: book.data.slug },
+    props: { book },
+  }));
+}
+
+const { book } = Astro.props;
+const { title, description, longDescription, publishDate, genre, buyLinks, quotes } = book.data;
+---
+
+<BaseLayout title={`${title} - Dayle Fogarty`} description={description}>
+	<Header />
+	<main>
+		<!-- Book Detail Section -->
+		<section class="py-16 md:py-24">
+			<div class="container mx-auto px-6 md:px-8">
+				<div class="max-w-5xl mx-auto">
+					<div class="grid md:grid-cols-5 gap-8 md:gap-12">
+						<!-- Book Cover -->
+						<div class="md:col-span-2">
+							<div class="sticky top-24">
+								<div class="relative aspect-[2/3] bg-gradient-to-br from-surface-elevated to-surface shadow-2xl border border-primary/10">
+									<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-accent/5"></div>
+									<div class="absolute inset-0 flex items-center justify-center">
+										<div class="text-center px-10">
+											<div class="text-secondary/30 text-7xl mb-6" aria-hidden="true">∴</div>
+											<h1 class="font-title text-4xl text-primary mb-3 leading-tight">{title}</h1>
+											<p class="text-primary-muted text-xs uppercase tracking-widest">Dayle Fogarty</p>
+										</div>
+									</div>
+								</div>
+
+								{buyLinks && (
+									<div class="mt-8 space-y-3">
+										{buyLinks.amazon && (
+											<a
+												href={buyLinks.amazon}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="block w-full px-6 py-4 bg-accent text-base text-center font-medium tracking-wide transition-all duration-300 hover:bg-accent/90 hover:shadow-lg hover:shadow-glow"
+											>
+												Order on Amazon
+											</a>
+										)}
+										{buyLinks.barnesAndNoble && (
+											<a
+												href={buyLinks.barnesAndNoble}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="block w-full px-6 py-4 border text-primary text-center font-medium tracking-wide transition-all duration-300 hover:border-accent hover:text-accent hover:bg-glow"
+											>
+												Barnes & Noble
+											</a>
+										)}
+										{buyLinks.bookshop && (
+											<a
+												href={buyLinks.bookshop}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="block w-full px-6 py-4 border text-primary text-center font-medium tracking-wide transition-all duration-300 hover:border-accent hover:text-accent hover:bg-glow"
+											>
+												Bookshop.org
+											</a>
+										)}
+									</div>
+								)}
+							</div>
+						</div>
+
+						<!-- Book Details -->
+						<div class="md:col-span-3 space-y-8">
+							<div>
+								<span class="inline-block px-3 py-1 bg-secondary/20 text-secondary text-xs uppercase tracking-widest font-medium mb-4 border border-secondary/30">
+									{publishDate}
+								</span>
+								<h2 class="font-title text-4xl md:text-5xl text-primary mb-4 leading-tight">
+									{title}
+								</h2>
+								<p class="text-lg text-primary-muted mb-4">by Dayle Fogarty</p>
+
+								<div class="flex flex-wrap gap-2 pb-6 border-b border-primary/10">
+									{genre.map((g) => (
+										<span class="text-primary-muted text-sm">{g}</span>
+									))}
+								</div>
+							</div>
+
+							<div class="space-y-4">
+								<p class="text-xl text-primary-muted leading-relaxed">
+									{description}
+								</p>
+								{longDescription.split('\n\n').map((paragraph: string) => (
+									<p class="text-base text-primary-muted leading-relaxed opacity-90">
+										{paragraph}
+									</p>
+								))}
+							</div>
+
+							{quotes && quotes.length > 0 && (
+								<div class="space-y-4 pt-6">
+									{quotes.map((quote: string) => (
+										<div class="border-l-2 border-secondary/30 pl-6 py-2">
+											<blockquote class="text-lg text-primary-muted italic leading-relaxed">
+												"{quote}"
+											</blockquote>
+										</div>
+									))}
+								</div>
+							)}
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Back Navigation -->
+		<section class="bg-surface py-12">
+			<div class="container mx-auto px-6 md:px-8">
+				<div class="max-w-5xl mx-auto">
+					<a
+						href="/"
+						class="inline-flex items-center text-primary-muted hover:text-accent transition-colors duration-300 group"
+					>
+						<span class="mr-2 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true">←</span>
+						<span class="text-sm uppercase tracking-wider">Back to Home</span>
+					</a>
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</BaseLayout>

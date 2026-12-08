@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="About - Dayle Fogarty" description="Dayle Fogarty writes dark comedy about vampires, witches, and supernatural beings in Newcastle, NSW. Penguin Random House Write It Fellowship recipient.">
+	<Header />
+	<main>
+		<!-- Hero Section -->
+		<section class="relative overflow-hidden py-16 md:py-24" style="background-image: url('/whitesmoke.jpg'); background-size: cover; background-position: center;">
+			<div class="absolute inset-0 bg-surface opacity-75" style="pointer-events: none;"></div>
+			<div class="container mx-auto px-6 md:px-8 relative z-10">
+				<div class="max-w-4xl mx-auto text-center fade-in">
+					<h1 class="font-title text-4xl md:text-6xl text-primary mb-6 leading-tight">
+						About
+					</h1>
+					<p class="text-xl md:text-2xl text-primary-muted font-light leading-relaxed">
+						Writer. Storyteller. Proud Darug woman.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Bio Section -->
+		<section class="bg-surface py-16 md:py-24">
+			<div class="container mx-auto px-6 md:px-8">
+				<div class="max-w-4xl mx-auto">
+					<div class="grid md:grid-cols-3 gap-8 md:gap-12 mb-16">
+						<div class="md:col-span-1">
+							<img src="/dayle.jpeg" alt="Dayle Fogarty" class="aspect-[3/4] object-cover rounded-sm shadow-xl mb-6 border border-primary/10" />
+							<div class="flex items-center gap-3 px-4 py-3 bg-secondary/10 border border-secondary/30 rounded-sm">
+								<span class="text-secondary text-xl" aria-hidden="true">★</span>
+								<span class="text-primary-muted text-sm">Penguin Random House Write It Fellowship</span>
+							</div>
+						</div>
+						<div class="md:col-span-2 space-y-6">
+							<p class="text-lg text-primary-muted leading-relaxed">
+								Dayle Fogarty lives and writes on Awabakal and Worimi Country in Newcastle, NSW. Her stories find the strange, funny and unexpected in everyday Australian life, and are shaped by family, community and a love of a good yarn.
+							</p>
+							<p class="text-base text-primary-muted leading-relaxed opacity-90">
+								In 2026, Dayle was named a recipient of the Penguin Random House Write It Fellowship, which supports emerging writers from under-represented backgrounds. Her debut novel, After Dark, is coming soon.
+							</p>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</BaseLayout>
